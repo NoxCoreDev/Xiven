@@ -1,6 +1,6 @@
 import { FormEvent, useState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
-import { trpc } from "@/lib/trpc";
+import { postJson } from "@/lib/api";
 import { site } from "@/content/site";
 import type { Language } from "@/contexts/LanguageContext";
 
@@ -11,7 +11,7 @@ const copy = {
 
 export function ContactForm({ language }: { language: Language }) {
   const t = copy[language];
-  const send = trpc.contact.submit.useMutation();
+  const [pending, setPending] = useState(false);
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -19,8 +19,9 @@ export function ContactForm({ language }: { language: Language }) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     setFailed(false);
+    setPending(true);
     try {
-      await send.mutateAsync({
+      await postJson("/api/contact", {
         name: String(form.get("name") ?? ""),
         email: String(form.get("email") ?? ""),
         message: String(form.get("message") ?? ""),
@@ -30,6 +31,8 @@ export function ContactForm({ language }: { language: Language }) {
       setSent(true);
     } catch {
       setFailed(true);
+    } finally {
+      setPending(false);
     }
   };
 
@@ -53,7 +56,7 @@ export function ContactForm({ language }: { language: Language }) {
           </div>
           <div className="field"><label htmlFor="contact-message">{t.message} *</label><textarea id="contact-message" name="message" required maxLength={4000} /></div>
           {failed && <p role="alert" style={{ color: "#b71825", fontSize: ".85rem" }}>{t.error} <a href={`mailto:${site.email}`}>{site.email}</a>.</p>}
-          <button className="btn btn-primary-light" type="submit" disabled={send.isPending}>{send.isPending ? t.sending : t.send}<Send size={16} /></button>
+          <button className="btn btn-primary-light" type="submit" disabled={pending}>{pending ? t.sending : t.send}<Send size={16} /></button>
         </form>
       )}
     </div>
