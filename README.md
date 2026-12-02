@@ -1,14 +1,17 @@
-# Xiven Co., Ltd — Official Portal
+# Xiven Co., Ltd — portail officiel
 
-React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
+Site Vite + React, avec deux fonctions serverless Vercel (`api/apply.ts`, `api/contact.ts`).
+Candidatures et messages de contact sont **envoyés par e-mail via Resend** et copiés dans une base MySQL (facultative).
 
-- `pnpm dev`: development server; honors `PORT` (default 3000).
-- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
-- `pnpm check` / `pnpm test`: types and application tests.
+## Déployer sur Vercel
+1. Importer le dépôt GitHub dans Vercel (le réglage est lu dans `vercel.json`).
+2. Ajouter les variables d'environnement (voir `.env.example`) : `RESEND_API_KEY`, `MAIL_TO`, `MAIL_FROM`, `DATABASE_URL`, `DATABASE_SSL`.
+3. Déployer. Les tables MySQL se créent toutes seules au premier envoi.
 
-Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
+## Resend
+- Créer un compte sur resend.com et une clé API.
+- Test : laisser `MAIL_FROM=Xiven <onboarding@resend.dev>` (n'envoie qu'à l'adresse du compte Resend).
+- Production : vérifier le domaine xiven.org dans Resend (enregistrements DNS) puis utiliser par ex. `MAIL_FROM=Xiven <contact@xiven.org>`.
 
-`server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
-
-Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
+## Local
+`pnpm install && pnpm dev` (le front seul ; les formulaires demandent `vercel dev` pour tester `/api`).

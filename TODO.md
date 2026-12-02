@@ -19,8 +19,16 @@
 - [x] Nettoyage du code inutilisé du template.
 
 ### À faire par l'équipe
-- [ ] Lancer `pnpm db:push` pour créer les nouvelles tables.
+- [x] Plus de `db:push` : les tables se créent seules au premier envoi.
 - [ ] Compléter `client/src/content/site.ts` (`legalInfo`) : siège, immatriculation, directeur de publication, hébergeur.
 - [ ] Ajouter les projets réels dans `client/src/content/projects.ts`.
 - [x] Domaine final xiven.org appliqué (og:image, robots.txt, sitemap.xml).
-- [ ] Traduire les libellés du formulaire de recrutement (encore en anglais dans la version française).
+- [x] Libellés du formulaire de recrutement traduits en français (les valeurs enregistrées restent en anglais).
+
+## Migration Vercel (décembre 2026)
+- [x] Retrait de tout ce qui dépendait de Manus (connexion, admin, serveur Express, tRPC).
+- [x] Candidatures et contact envoyés par e-mail (Resend) + copie en base MySQL.
+- [x] Section 6 de l'accueil : une seule carte avec un bouton vers /recruitment.
+- [x] Recrutement : 6 parcours (Développeur, Marketing, Investisseur, Produit & Création, Opérations & Finance, Communauté & Partenariats).
+- [ ] Créer la clé Resend et renseigner les variables d'environnement sur Vercel.
+- [ ] Vérifier xiven.org sur Resend pour envoyer depuis une adresse @xiven.org.
