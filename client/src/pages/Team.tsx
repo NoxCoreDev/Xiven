@@ -1,7 +1,8 @@
-import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
 import { Shell } from "@/components/SiteChrome";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { MemberCard } from "@/components/MemberCard";
 import { members } from "@/content/team";
 
 export default function Team() {
@@ -20,21 +21,7 @@ export default function Team() {
         <section className="section">
           <div className="container">
             <div className="team-grid">
-              {members.map((member, i) => (
-                <article className="member-card" key={member.name}>
-                  <div className="member-card-top">
-                    <img className="member-avatar-image" src={`https://github.com/${member.github}.png?size=180`} alt={`${member.name} GitHub avatar`} loading="lazy" />
-                    <span className="member-number">0{i + 1}</span>
-                  </div>
-                  <h3>{member.name}</h3>
-                  <strong>{member.role}</strong>
-                  <p>{member.note}</p>
-                  <div className="member-links">
-                    <a className="member-link-button" href={`https://github.com/${member.github}`} target="_blank" rel="noreferrer" aria-label={`${member.name} GitHub`}><Github size={17} /><span>GitHub</span></a>
-                    {member.website && <a className="member-link-button" href={member.website} target="_blank" rel="noreferrer" aria-label={`${member.name} website`}><ExternalLink size={17} /><span>Website</span></a>}
-                  </div>
-                </article>
-              ))}
+              {members.map((member, i) => <MemberCard key={member.name} member={member} index={i} />)}
             </div>
           </div>
         </section>
