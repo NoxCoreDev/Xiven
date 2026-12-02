@@ -43,8 +43,6 @@ const pages: Record<string, Record<Language, Meta>> = {
 
 function resolve(path: string): Record<Language, Meta> {
   if (pages[path]) return pages[path];
-  if (path.startsWith("/recruitment/")) return pages["/recruitment"];
-  if (path.startsWith("/admin")) return { fr: { title: `Administration — ${brand}`, description: "" }, en: { title: `Admin — ${brand}`, description: "" } };
   return pages["/"];
 }
 
@@ -68,7 +66,6 @@ export function usePageMeta(language: Language) {
     meta("twitter:title", title);
     meta("twitter:description", description);
     setMeta('link[rel="canonical"]', () => { const l = document.createElement("link"); l.setAttribute("rel", "canonical"); return l; }, "href", `${window.location.origin}${path}`);
-    // The admin area must never be indexed.
-    meta("robots", path.startsWith("/admin") ? "noindex, nofollow" : "index, follow");
+    meta("robots", "index, follow");
   }, [path, language]);
 }
